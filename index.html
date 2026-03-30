@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Joan Artés Figueres | Desarrollador</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="fonts.googleapis.com" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #0f172a;
@@ -14,6 +14,8 @@
             --text: #f1f5f9;
         }
 
+        * { box-sizing: border-box; }
+
         body {
             background-color: var(--bg);
             background-image: radial-gradient(circle at top right, #1e293b, #0f172a);
@@ -21,19 +23,20 @@
             font-family: 'Inter', sans-serif;
             margin: 0;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
+            padding: 40px 20px 80px;
             min-height: 100vh;
         }
 
+        /* ── Bento grid ─────────────────────────── */
         .container {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             grid-auto-rows: 150px;
             gap: 20px;
             max-width: 900px;
-            width: 95%;
-            padding: 20px;
+            width: 100%;
         }
 
         .card {
@@ -42,7 +45,7 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 24px;
             padding: 24px;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, border-color 0.3s ease;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -53,15 +56,14 @@
             border-color: var(--accent);
         }
 
-        /* Bento Layout */
         .profile { grid-column: span 2; grid-row: span 2; }
-        .skills { grid-column: span 1; grid-row: span 2; }
-        .status { grid-column: span 1; grid-row: span 1; }
-        .links { grid-column: span 2; grid-row: span 1; }
+        .skills  { grid-column: span 1; grid-row: span 2; }
+        .status  { grid-column: span 1; grid-row: span 1; text-align: center; }
+        .links   { grid-column: span 2; grid-row: span 1; flex-direction: row; justify-content: space-around; align-items: center; }
 
         h1 { margin: 0; font-size: 2.5rem; color: var(--accent); }
-        h2 { font-size: 1.1rem; margin-top: 10px; opacity: 0.8; }
-        
+        .profile h2 { font-size: 1.1rem; margin-top: 10px; opacity: 0.8; }
+
         .badge {
             background: rgba(56, 189, 248, 0.2);
             color: var(--accent);
@@ -84,16 +86,159 @@
 
         a { color: var(--accent); text-decoration: none; font-weight: bold; }
 
+        /* ── Projects section ───────────────────── */
+        .projects-section {
+            max-width: 900px;
+            width: 100%;
+            margin-top: 64px;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            color: var(--accent);
+            margin: 0 0 4px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 0.85rem;
+            opacity: 0.45;
+            margin: 0 0 32px;
+        }
+
+        .group-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #64748b;
+            margin: 36px 0 14px;
+        }
+
+        .group-label:first-of-type { margin-top: 0; }
+
+        .repos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 18px;
+        }
+
+        .repo-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .repo-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .repo-screenshot {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            display: block;
+        }
+
+        .repo-placeholder {
+            width: 100%;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+        }
+
+        .repo-placeholder svg { opacity: 0.18; }
+
+        .repo-body {
+            padding: 14px 16px 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .repo-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .repo-name {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 0;
+        }
+
+        .fork-badge {
+            background: rgba(148, 163, 184, 0.12);
+            color: #94a3b8;
+            padding: 1px 7px;
+            border-radius: 8px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .repo-desc {
+            font-size: 0.81rem;
+            line-height: 1.55;
+            opacity: 0.62;
+            margin: 0;
+            flex: 1;
+        }
+
+        .repo-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .tech-tag {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 2px 9px;
+            border-radius: 7px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .repo-footer {
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 2px;
+        }
+
+        .repo-link {
+            font-size: 0.76rem;
+            color: var(--accent);
+            opacity: 0.65;
+            font-weight: 600;
+        }
+
+        .repo-link:hover { opacity: 1; }
+
+        /* ── Responsive ─────────────────────────── */
         @media (max-width: 768px) {
             .container { grid-template-columns: 1fr; grid-auto-rows: auto; }
             .profile, .skills, .status, .links { grid-column: span 1; }
+            .repos-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Profile bento grid -->
     <div class="container">
-        <!-- Perfil Principal -->
         <div class="card profile">
             <span class="badge">Disponible para proyectos</span>
             <h1>Joan Artés Figueres</h1>
@@ -101,27 +246,364 @@
             <p>Especialista en crear soluciones digitales de alto impacto.</p>
         </div>
 
-        <!-- Skills -->
         <div class="card skills">
             <h3>Stack</h3>
             <div class="skill-tag">JavaScript</div>
             <div class="skill-tag">HTML5 / CSS3</div>
             <div class="skill-tag">Vue.js</div>
+            <div class="skill-tag">Flutter / Dart</div>
+            <div class="skill-tag">TypeScript</div>
             <div class="skill-tag">Git / GitHub</div>
         </div>
 
-        <!-- Status -->
-        <div class="card status" style="text-align: center;">
+        <div class="card status">
             <div style="font-size: 2rem;">🚀</div>
             <div style="font-weight: bold;">Enero 2026</div>
         </div>
 
-        <!-- Links -->
-        <div class="card links" style="flex-direction: row; justify-content: space-around; align-items: center;">
-            <a href="www.malt.es" target="_blank">Malt Profile ↗</a>
-            <a href="github.com" target="_blank">GitHub ↗</a>
+        <div class="card links">
+            <a href="https://www.malt.es" target="_blank" rel="noopener noreferrer">Malt Profile ↗</a>
+            <a href="https://github.com/fidoaf" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
     </div>
+
+    <!-- Public Repositories -->
+    <section class="projects-section">
+        <h2 class="section-title">Repositorios Públicos</h2>
+        <p class="section-subtitle">17 repositorios · github.com/fidoaf</p>
+
+        <p class="group-label">Proyectos propios</p>
+        <div class="repos-grid">
+
+            <!-- scary_chess -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="2" y="4" width="20" height="18" rx="2"/><path d="M2 10h20"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header"><h3 class="repo-name">scary_chess</h3></div>
+                    <p class="repo-desc">Ajedrez interactivo con multijugador online, selección de tema visual y despliegue automático en GitHub Pages.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">CSS</span>
+                        <span class="tech-tag">HTML</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/scary_chess" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- template-backoffice-app -->
+            <article class="repo-card">
+                <img class="repo-screenshot"
+                     src="https://raw.githubusercontent.com/fidoaf/template-backoffice-app/main/repo_files/assets/images/app_details.gif"
+                     alt="template-backoffice-app screenshot"
+                     loading="lazy">
+                <div class="repo-body">
+                    <div class="repo-header"><h3 class="repo-name">template-backoffice-app</h3></div>
+                    <p class="repo-desc">Plantilla backoffice multiplataforma: responsive, multiidioma, theming corporativo, autenticación y visualización de datos en tiempo real.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">Flutter</span>
+                        <span class="tech-tag">Dart</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/template-backoffice-app" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- sw_wiki_app -->
+            <article class="repo-card">
+                <img class="repo-screenshot"
+                     src="https://raw.githubusercontent.com/fidoaf/sw_wiki_app/main/repo_files/assets/images/character_roster_jedi.gif"
+                     alt="sw_wiki_app screenshot"
+                     loading="lazy">
+                <div class="repo-body">
+                    <div class="repo-header"><h3 class="repo-name">sw_wiki_app</h3></div>
+                    <p class="repo-desc">Enciclopedia de Star Wars multiplataforma con theming dinámico (lado luminoso / lado oscuro) y fichas detalladas de personajes.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">Flutter</span>
+                        <span class="tech-tag">Dart</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/sw_wiki_app" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ticketing_system -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header"><h3 class="repo-name">ticketing_system</h3></div>
+                    <p class="repo-desc">Software de seguimiento de tareas multiplataforma. Gestión de tickets, estados y usuarios desde una sola base de código Flutter.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">Flutter</span>
+                        <span class="tech-tag">Dart</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/ticketing_system" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- photobooth -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header"><h3 class="repo-name">photobooth</h3></div>
+                    <p class="repo-desc">Fotomatón online en el navegador con más de 20 filtros de vídeo en tiempo real: inversión, pixelado, espejo, colorización y más.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">p5.js</span>
+                        <span class="tech-tag">CSS</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/photobooth" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- flutter_carplay_example -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header"><h3 class="repo-name">flutter_carplay_example</h3></div>
+                    <p class="repo-desc">Ejemplo funcional de integración de Apple CarPlay con Flutter para interfaces de conducción en iOS.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">Flutter</span>
+                        <span class="tech-tag">Dart</span>
+                        <span class="tech-tag">iOS</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/flutter_carplay_example" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- crea-tu-videojuego-pizarra -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M9 10h.01M15 10h.01M9 10a1 1 0 1 0 2 0 1 1 0 0 0-2 0zM15 10a1 1 0 1 0 2 0 1 1 0 0 0-2 0z"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header"><h3 class="repo-name">crea-tu-videojuego-pizarra</h3></div>
+                    <p class="repo-desc">Taller interactivo para aprender a crear videojuegos desde cero, desplegado como página estática en GitHub Pages.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">HTML</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/crea-tu-videojuego-pizarra" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- chistes -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header"><h3 class="repo-name">chistes</h3></div>
+                    <p class="repo-desc">Sitio web de COLMOS — humor textual en formato página única desplegada en GitHub Pages.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">HTML</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/chistes" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ptp-test -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header"><h3 class="repo-name">ptp-test</h3></div>
+                    <p class="repo-desc">Proyecto de prueba y prototipado web, desplegado en GitHub Pages.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">HTML</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/ptp-test" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- .well-known -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header"><h3 class="repo-name">.well-known</h3></div>
+                    <p class="repo-desc">Proyecto para testear App Links en Android e iOS mediante el fichero de asociación de dominio estándar.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">HTML</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/.well-known" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- fidoaf.github.io -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header"><h3 class="repo-name">fidoaf.github.io</h3></div>
+                    <p class="repo-desc">Esta misma página — portfolio personal con diseño Bento Grid moderno.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/fidoaf.github.io" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+        </div><!-- /repos-grid propios -->
+
+        <p class="group-label">Forks</p>
+        <div class="repos-grid">
+
+            <!-- ocpp-virtual-charge-point -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header">
+                        <h3 class="repo-name">ocpp-virtual-charge-point</h3>
+                        <span class="fork-badge">fork</span>
+                    </div>
+                    <p class="repo-desc">Simulador de punto de carga OCPP configurable por terminal con validación de JSON Schema, escrito en Node.js.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">Node.js</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/ocpp-virtual-charge-point" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- flutter_daemon -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header">
+                        <h3 class="repo-name">flutter_daemon</h3>
+                        <span class="fork-badge">fork</span>
+                    </div>
+                    <p class="repo-desc">Interfaz programática para el protocolo Flutter Daemon, útil para herramientas de automatización y DevOps con Flutter.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">Dart</span>
+                        <span class="tech-tag">Flutter</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/flutter_daemon" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- blockly -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header">
+                        <h3 class="repo-name">blockly</h3>
+                        <span class="fork-badge">fork</span>
+                    </div>
+                    <p class="repo-desc">Editor visual de programación web de Raspberry Pi Foundation basado en bloques arrastrables.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/blockly" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- p5PlayGround -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header">
+                        <h3 class="repo-name">p5PlayGround</h3>
+                        <span class="fork-badge">fork</span>
+                    </div>
+                    <p class="repo-desc">Herramienta interactiva para manipular formas en el canvas p5.js en tiempo real, ideal para aprender programación creativa.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">p5.js</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/p5PlayGround" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- p5.js -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header">
+                        <h3 class="repo-name">p5.js</h3>
+                        <span class="fork-badge">fork</span>
+                    </div>
+                    <p class="repo-desc">Plataforma JavaScript para artes creativas y aprendizaje de programación, basada en los principios de Processing.</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/p5.js" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- caja -->
+            <article class="repo-card">
+                <div class="repo-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div class="repo-body">
+                    <div class="repo-header">
+                        <h3 class="repo-name">caja</h3>
+                        <span class="fork-badge">fork</span>
+                    </div>
+                    <p class="repo-desc">Herramienta de Google para incrustar HTML, CSS y JavaScript de terceros en tu web de forma segura (proyecto archivado).</p>
+                    <div class="repo-tags">
+                        <span class="tech-tag">Java</span>
+                    </div>
+                    <div class="repo-footer">
+                        <a href="https://github.com/fidoaf/caja" target="_blank" rel="noopener noreferrer" class="repo-link">Ver en GitHub ↗</a>
+                    </div>
+                </div>
+            </article>
+
+        </div><!-- /repos-grid forks -->
+    </section>
 
 </body>
 </html>
